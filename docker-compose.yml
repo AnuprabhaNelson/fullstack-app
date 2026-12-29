@@ -1,7 +1,6 @@
-
 services:
   backend:
-    build: ./backend
+    image: anuprabhanelson/fullstack-backend:latest
     container_name: backend
     restart: unless-stopped
     env_file:
@@ -10,7 +9,7 @@ services:
       - todoapp-network
 
   frontend:
-    build: ./frontend
+    image: anuprabhanelson/fullstack-frontend:latest
     container_name: frontend
     restart: unless-stopped
     ports:
@@ -23,4 +22,3 @@ services:
 networks:
   todoapp-network:
     external: true
-
