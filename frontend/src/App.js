@@ -20,9 +20,16 @@ function App() {
   };
 
   const addTask = async () => {
-    if (!title.trim()) return;
+    if (!title.trim()) {
+      alert('Please enter a task');
+      return;
+    }
+
     try {
-      const res = await axios.post('/api/tasks', { title });
+      const res = await axios.post('/api/tasks', {
+        title: title
+      });
+
       setTasks([...tasks, res.data]);
       setTitle('');
     } catch (error) {
@@ -42,18 +49,24 @@ function App() {
   return (
     <div className="App">
       <h1>Task Management App</h1>
+
       <input
         type="text"
         value={title}
         onChange={(e) => setTitle(e.target.value)}
-        placeholder="Enter a task"
+        placeholder="Enter your task"
       />
+
       <button onClick={addTask}>Add Task</button>
+
       <ul>
         {tasks.map(task => (
           <li key={task._id}>
             {task.title}
-            <button onClick={() => deleteTask(task._id)}>Delete</button>
+
+            <button onClick={() => deleteTask(task._id)}>
+              Delete
+            </button>
           </li>
         ))}
       </ul>
